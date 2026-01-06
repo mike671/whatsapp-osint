@@ -62,6 +62,68 @@ Where `language_code` is either `en`, `tr`, or `es` for English, Turkish, and Sp
 
 ---
 
+## 📋 What Information Does This Tool Provide?
+
+This WhatsApp OSINT tool collects and analyzes the following information about a target WhatsApp user:
+
+### 🔍 Tracked Data
+
+#### Real-Time Monitoring:
+- **Online/Offline Status**: Continuously monitors when the user is online or offline on WhatsApp Web
+- **Session Timestamps**: Records exact date and time (down to the second) when the user goes online
+- **Disconnection Timestamps**: Records exact date and time when the user goes offline
+- **Session Duration**: Calculates how long the user was online in each session (in seconds)
+
+#### Stored Information (SQLite Database):
+
+The tool stores all collected data in a SQLite database (`database/victims_logs.db`) with the following structure:
+
+**Users Table:**
+- User ID (auto-incremented)
+- Username (the contact name you're tracking)
+
+**Sessions Table:**
+- Session ID (auto-incremented)
+- User ID (linked to Users table)
+- Start Date (YYYY-MM-DD format)
+- Start Hour, Minute, Second
+- End Date (YYYY-MM-DD format)
+- End Hour, Minute, Second
+- Time Connected (total seconds online for that session)
+
+#### Excel Export:
+
+When using the `-e` flag, the tool exports data to `History_wp.xlsx` containing:
+
+| Column | Description |
+|--------|-------------|
+| Session ID | Unique identifier for each online session |
+| Username | The name of the tracked contact |
+| Start DateTime | When the user went online (YYYY-MM-DD HH:MM:SS) |
+| End DateTime | When the user went offline (YYYY-MM-DD HH:MM:SS) |
+| Time Connected (s) | Duration of the session in seconds |
+
+### 📈 Insights You Can Derive:
+
+From this collected data, you can analyze:
+
+1. **Activity Patterns**: Determine when the user is most active on WhatsApp
+2. **Usage Frequency**: Count how many times per day/week the user goes online
+3. **Session Lengths**: Identify typical session durations and usage habits
+4. **Time Zone Analysis**: Infer the user's timezone from their activity patterns
+5. **Behavioral Changes**: Detect changes in WhatsApp usage over time
+6. **Availability Windows**: Identify the best times to reach the user
+
+### ⚠️ Important Notes:
+
+- The tool only tracks activity when **you are running the program**
+- It cannot retrieve historical data from before you started tracking
+- The user must be in your WhatsApp contacts
+- You need to keep WhatsApp Web open in the browser
+- The tool respects WhatsApp's online status visibility (user must not have hidden their status from you)
+
+---
+
 ## 🙌 Credits
 
 This tool was developed by myself in my free time. It's a tool that demonstrates the power of Selenium and web scraping. I don't endorse using this tool for stalking people or any other fraudulent purposes.
@@ -115,6 +177,68 @@ Para obtener los datos generados por medio de Excel, puede ejecutar el siguiente
 ```bash
 python3 whatsappbeacon.py --username <usuario> --language "<lenguaje_abreviatura>" -e
 ```
+
+---
+
+## 📋 ¿Qué Información Proporciona Esta Herramienta?
+
+Esta herramienta OSINT de WhatsApp recopila y analiza la siguiente información sobre un usuario objetivo de WhatsApp:
+
+### 🔍 Datos Rastreados
+
+#### Monitoreo en Tiempo Real:
+- **Estado En Línea/Desconectado**: Monitorea continuamente cuando el usuario está en línea o desconectado en WhatsApp Web
+- **Marcas de Tiempo de Sesión**: Registra la fecha y hora exacta (hasta el segundo) cuando el usuario se conecta
+- **Marcas de Tiempo de Desconexión**: Registra la fecha y hora exacta cuando el usuario se desconecta
+- **Duración de Sesión**: Calcula cuánto tiempo estuvo en línea el usuario en cada sesión (en segundos)
+
+#### Información Almacenada (Base de Datos SQLite):
+
+La herramienta almacena todos los datos recopilados en una base de datos SQLite (`database/victims_logs.db`) con la siguiente estructura:
+
+**Tabla Users:**
+- ID de Usuario (auto-incrementado)
+- Nombre de Usuario (el nombre del contacto que estás rastreando)
+
+**Tabla Sessions:**
+- ID de Sesión (auto-incrementado)
+- ID de Usuario (vinculado a la tabla Users)
+- Fecha de Inicio (formato YYYY-MM-DD)
+- Hora, Minuto, Segundo de Inicio
+- Fecha de Fin (formato YYYY-MM-DD)
+- Hora, Minuto, Segundo de Fin
+- Tiempo Conectado (segundos totales en línea para esa sesión)
+
+#### Exportación a Excel:
+
+Al usar la bandera `-e`, la herramienta exporta datos a `History_wp.xlsx` que contiene:
+
+| Columna | Descripción |
+|---------|-------------|
+| Session ID | Identificador único para cada sesión en línea |
+| Username | El nombre del contacto rastreado |
+| Start DateTime | Cuando el usuario se conectó (YYYY-MM-DD HH:MM:SS) |
+| End DateTime | Cuando el usuario se desconectó (YYYY-MM-DD HH:MM:SS) |
+| Time Connected (s) | Duración de la sesión en segundos |
+
+### 📈 Información que Puede Derivar:
+
+De estos datos recopilados, puede analizar:
+
+1. **Patrones de Actividad**: Determinar cuándo el usuario está más activo en WhatsApp
+2. **Frecuencia de Uso**: Contar cuántas veces por día/semana el usuario se conecta
+3. **Duración de Sesiones**: Identificar duraciones típicas de sesión y hábitos de uso
+4. **Análisis de Zona Horaria**: Inferir la zona horaria del usuario desde sus patrones de actividad
+5. **Cambios de Comportamiento**: Detectar cambios en el uso de WhatsApp a lo largo del tiempo
+6. **Ventanas de Disponibilidad**: Identificar los mejores momentos para contactar al usuario
+
+### ⚠️ Notas Importantes:
+
+- La herramienta solo rastrea la actividad cuando **usted está ejecutando el programa**
+- No puede recuperar datos históricos de antes de que comenzara el rastreo
+- El usuario debe estar en sus contactos de WhatsApp
+- Necesita mantener WhatsApp Web abierto en el navegador
+- La herramienta respeta la visibilidad del estado en línea de WhatsApp (el usuario no debe haber ocultado su estado de usted)
 
 ---
 
@@ -191,6 +315,68 @@ Excel aracılığıyla oluşturulan verileri elde etmek için **flag** `-e` ile 
 ```bash
 python3 whatsappbeacon.py --username <Bu kısma rehberinizdeki kullanıcı adını yazınız> --language "tr" -e
 ```
+
+---
+
+## 📋 Bu Araç Hangi Bilgileri Sağlar?
+
+Bu WhatsApp OSINT aracı, hedef WhatsApp kullanıcısı hakkında aşağıdaki bilgileri toplar ve analiz eder:
+
+### 🔍 İzlenen Veriler
+
+#### Gerçek Zamanlı İzleme:
+- **Çevrimiçi/Çevrimdışı Durumu**: Kullanıcının WhatsApp Web'de ne zaman çevrimiçi veya çevrimdışı olduğunu sürekli izler
+- **Oturum Zaman Damgaları**: Kullanıcı çevrimiçi olduğunda tam tarih ve saati (saniyeye kadar) kaydeder
+- **Bağlantı Kesme Zaman Damgaları**: Kullanıcı çevrimdışı olduğunda tam tarih ve saati kaydeder
+- **Oturum Süresi**: Kullanıcının her oturumda ne kadar süre çevrimiçi olduğunu hesaplar (saniye cinsinden)
+
+#### Depolanan Bilgiler (SQLite Veritabanı):
+
+Araç, toplanan tüm verileri aşağıdaki yapıya sahip bir SQLite veritabanında (`database/victims_logs.db`) saklar:
+
+**Users Tablosu:**
+- Kullanıcı ID (otomatik artırılan)
+- Kullanıcı Adı (izlediğiniz kişinin adı)
+
+**Sessions Tablosu:**
+- Oturum ID (otomatik artırılan)
+- Kullanıcı ID (Users tablosuna bağlı)
+- Başlangıç Tarihi (YYYY-MM-DD formatı)
+- Başlangıç Saati, Dakika, Saniye
+- Bitiş Tarihi (YYYY-MM-DD formatı)
+- Bitiş Saati, Dakika, Saniye
+- Bağlı Kalınan Süre (o oturum için toplam saniye)
+
+#### Excel Dışa Aktarımı:
+
+`-e` bayrağını kullandığınızda, araç verileri aşağıdakileri içeren `History_wp.xlsx` dosyasına aktarır:
+
+| Sütun | Açıklama |
+|-------|----------|
+| Session ID | Her çevrimiçi oturum için benzersiz tanımlayıcı |
+| Username | İzlenen kişinin adı |
+| Start DateTime | Kullanıcının çevrimiçi olduğu zaman (YYYY-MM-DD HH:MM:SS) |
+| End DateTime | Kullanıcının çevrimdışı olduğu zaman (YYYY-MM-DD HH:MM:SS) |
+| Time Connected (s) | Oturum süresi (saniye cinsinden) |
+
+### 📈 Elde Edebileceğiniz İçgörüler:
+
+Bu toplanan verilerden şunları analiz edebilirsiniz:
+
+1. **Aktivite Modelleri**: Kullanıcının WhatsApp'ta en aktif olduğu zamanları belirleyin
+2. **Kullanım Sıklığı**: Kullanıcının günde/haftada kaç kez çevrimiçi olduğunu sayın
+3. **Oturum Süreleri**: Tipik oturum sürelerini ve kullanım alışkanlıklarını belirleyin
+4. **Zaman Dilimi Analizi**: Aktivite modellerinden kullanıcının zaman dilimini çıkarın
+5. **Davranış Değişiklikleri**: Zaman içinde WhatsApp kullanımındaki değişiklikleri tespit edin
+6. **Erişilebilirlik Pencereleri**: Kullanıcıya ulaşmak için en iyi zamanları belirleyin
+
+### ⚠️ Önemli Notlar:
+
+- Araç yalnızca **programı çalıştırdığınızda** aktiviteyi izler
+- İzlemeye başlamadan önceki geçmiş verileri geri alamaz
+- Kullanıcı WhatsApp rehberinizde olmalıdır
+- WhatsApp Web'i tarayıcıda açık tutmanız gerekir
+- Araç, WhatsApp'ın çevrimiçi durum görünürlüğünü dikkate alır (kullanıcı durumunu sizden gizlememeli)
 
 ---
 
